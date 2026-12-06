@@ -1,0 +1,6 @@
+:80 {
+	header >Server Caddy
+	reverse_proxy app1:80 app2:80 app3:80 {
+		lb_policy random
+	}
+}
