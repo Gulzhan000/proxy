@@ -6,7 +6,7 @@
 
 ## Подготовка стенда
 
-Работала в Git Bash на Windows с Docker Desktop и WSL2. Использованы Docker Engine 29.9.2 и Docker Compose v5.6.1. Время внутри контейнеров указано в UTC, поэтому в логах стоит 6 декабря; местная дата выполнения в Бишкеке — 7 декабря.
+Работала в Git Bash на Windows с Docker Desktop и WSL2. Использованы Docker Engine 29.9.2 и Docker Compose v5.6.1.
 
 ```text
 $ docker compose config --services
