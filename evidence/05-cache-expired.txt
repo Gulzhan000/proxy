@@ -1,0 +1,14 @@
+
+$ bash -c for\ i\ in\ \$\(seq\ 5\)\;\ do\ curl\ -s\ -D\ -\ localhost:8080/cached/\ \|\ grep\ -E\ \"X-Cache-Status\|\^Name:\"\;\ done
+X-Cache-Status: EXPIRED
+Name: app1
+X-Cache-Status: HIT
+Name: app1
+X-Cache-Status: HIT
+Name: app1
+X-Cache-Status: HIT
+Name: app1
+X-Cache-Status: HIT
+Name: app1
+
+[exit 0]

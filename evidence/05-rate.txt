@@ -1,0 +1,81 @@
+
+$ docker compose exec -T nginx nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -s reload
+2026/12/06 18:51:46 [notice] 422#422: signal process started
+
+[exit 0]
+
+$ codes 10 8080
+200 200 200 200 200 200 200 429 200 200 
+
+[exit 0]
+
+$ docker compose logs --no-color --tail 50 nginx
+nginx-1  | 2026/12/06 18:51:46 [notice] 411#411: gracefully shutting down
+nginx-1  | 2026/12/06 18:51:46 [notice] 414#414: exiting
+nginx-1  | 2026/12/06 18:51:46 [notice] 409#409: exiting
+nginx-1  | 2026/12/06 18:51:46 [notice] 411#411: exiting
+nginx-1  | 2026/12/06 18:51:46 [notice] 409#409: exit
+nginx-1  | 2026/12/06 18:51:46 [notice] 411#411: exit
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: signal 17 (SIGCHLD) received from 403
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: worker process 403 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: signal 17 (SIGCHLD) received from 413
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: worker process 398 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: worker process 401 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: worker process 402 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: worker process 408 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: worker process 412 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: worker process 413 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: cache loader process 415 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: signal 17 (SIGCHLD) received from 404
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: worker process 399 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: worker process 404 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: worker process 405 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: worker process 406 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: signal 17 (SIGCHLD) received from 407
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: worker process 407 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: signal 17 (SIGCHLD) received from 409
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: worker process 409 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: cache manager process 414 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: worker process 400 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: signal 17 (SIGCHLD) received from 400
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: signal 17 (SIGCHLD) received from 410
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: worker process 410 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: signal 17 (SIGCHLD) received from 411
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: worker process 411 exited with code 0
+nginx-1  | 2026/12/06 18:51:46 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:18:51:47 +0000] "GET /app/ HTTP/1.1" 200 244 "-" "curl/8.21.0" "-"
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:18:51:47 +0000] "GET /app/ HTTP/1.1" 200 244 "-" "curl/8.21.0" "-"
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:18:51:47 +0000] "GET /app/ HTTP/1.1" 200 244 "-" "curl/8.21.0" "-"
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:18:51:47 +0000] "GET /app/ HTTP/1.1" 200 244 "-" "curl/8.21.0" "-"
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:18:51:48 +0000] "GET /app/ HTTP/1.1" 200 244 "-" "curl/8.21.0" "-"
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:18:51:48 +0000] "GET /app/ HTTP/1.1" 200 244 "-" "curl/8.21.0" "-"
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:18:51:48 +0000] "GET /app/ HTTP/1.1" 200 244 "-" "curl/8.21.0" "-"
+nginx-1  | 2026/12/06 18:51:49 [error] 435#435: *100 limiting requests, excess: 3.066 by zone "perip", client: 172.18.0.1, server: _, request: "GET /app/ HTTP/1.1", host: "localhost:8080"
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:18:51:49 +0000] "GET /app/ HTTP/1.1" 429 169 "-" "curl/8.21.0" "-"
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:18:51:49 +0000] "GET /app/ HTTP/1.1" 200 244 "-" "curl/8.21.0" "-"
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:18:51:49 +0000] "GET /app/ HTTP/1.1" 200 244 "-" "curl/8.21.0" "-"
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -s reload
+2026/12/06 18:51:51 [notice] 452#452: signal process started
+
+[exit 0]

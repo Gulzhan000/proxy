@@ -1,0 +1,231 @@
+
+$ docker compose up -d app2 app3
+ Container proxy-lab-app3-1 Creating 
+ Container proxy-lab-app2-1 Creating 
+ Container proxy-lab-app2-1 Created 
+ Container proxy-lab-app3-1 Created 
+ Container proxy-lab-app2-1 Starting 
+ Container proxy-lab-app3-1 Starting 
+ Container proxy-lab-app2-1 Started 
+ Container proxy-lab-app3-1 Started 
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -s reload
+2026/12/06 18:49:18 [notice] 230#230: signal process started
+
+[exit 0]
+
+$ names 6 8080
+Name: app1
+Name: app1
+Name: app1
+Name: app1
+Name: app1
+Name: app1
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -s reload
+2026/12/06 18:49:22 [notice] 258#258: signal process started
+
+[exit 0]
+
+$ bash -c for\ i\ in\ \$\(seq\ 10\)\;\ do\ curl\ -s\ localhost:8080/app/\ \|\ grep\ \"\^Name:\"\;\ done\ \|\ sort\ \|\ uniq\ -c
+     10 Name: app1
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -s reload
+2026/12/06 18:49:27 [notice] 286#286: signal process started
+
+[exit 0]
+
+$ docker compose stop app2
+ Container proxy-lab-app2-1 Stopping 
+ Container proxy-lab-app2-1 Stopped 
+
+[exit 0]
+
+$ codes 6 8080
+200 200 200 200 200 200 
+
+[exit 0]
+
+$ docker compose logs --no-color --tail 80 nginx
+nginx-1  | 2026/12/06 18:49:27 [notice] 269#269: gracefully shutting down
+nginx-1  | 2026/12/06 18:49:27 [notice] 270#270: gracefully shutting down
+nginx-1  | 2026/12/06 18:49:27 [notice] 271#271: gracefully shutting down
+nginx-1  | 2026/12/06 18:49:27 [notice] 270#270: exiting
+nginx-1  | 2026/12/06 18:49:27 [notice] 272#272: gracefully shutting down
+nginx-1  | 2026/12/06 18:49:27 [notice] 267#267: exiting
+nginx-1  | 2026/12/06 18:49:27 [notice] 273#273: gracefully shutting down
+nginx-1  | 2026/12/06 18:49:27 [notice] 273#273: exiting
+nginx-1  | 2026/12/06 18:49:27 [notice] 275#275: gracefully shutting down
+nginx-1  | 2026/12/06 18:49:27 [notice] 275#275: exiting
+nginx-1  | 2026/12/06 18:49:27 [notice] 274#274: gracefully shutting down
+nginx-1  | 2026/12/06 18:49:27 [notice] 268#268: exit
+nginx-1  | 2026/12/06 18:49:27 [notice] 278#278: gracefully shutting down
+nginx-1  | 2026/12/06 18:49:27 [notice] 270#270: exit
+nginx-1  | 2026/12/06 18:49:27 [notice] 277#277: gracefully shutting down
+nginx-1  | 2026/12/06 18:49:27 [notice] 267#267: exit
+nginx-1  | 2026/12/06 18:49:27 [notice] 276#276: gracefully shutting down
+nginx-1  | 2026/12/06 18:49:27 [notice] 276#276: exiting
+nginx-1  | 2026/12/06 18:49:27 [notice] 264#264: exiting
+nginx-1  | 2026/12/06 18:49:27 [notice] 273#273: exit
+nginx-1  | 2026/12/06 18:49:27 [notice] 275#275: exit
+nginx-1  | 2026/12/06 18:49:27 [notice] 265#265: exiting
+nginx-1  | 2026/12/06 18:49:27 [notice] 271#271: exiting
+nginx-1  | 2026/12/06 18:49:27 [notice] 276#276: exit
+nginx-1  | 2026/12/06 18:49:27 [notice] 265#265: exit
+nginx-1  | 2026/12/06 18:49:27 [notice] 264#264: exit
+nginx-1  | 2026/12/06 18:49:27 [notice] 266#266: exiting
+nginx-1  | 2026/12/06 18:49:27 [notice] 269#269: exiting
+nginx-1  | 2026/12/06 18:49:27 [notice] 277#277: exiting
+nginx-1  | 2026/12/06 18:49:27 [notice] 271#271: exit
+nginx-1  | 2026/12/06 18:49:27 [notice] 266#266: exit
+nginx-1  | 2026/12/06 18:49:27 [notice] 278#278: exiting
+nginx-1  | 2026/12/06 18:49:27 [notice] 272#272: exiting
+nginx-1  | 2026/12/06 18:49:27 [notice] 279#279: gracefully shutting down
+nginx-1  | 2026/12/06 18:49:27 [notice] 279#279: exiting
+nginx-1  | 2026/12/06 18:49:27 [notice] 272#272: exit
+nginx-1  | 2026/12/06 18:49:27 [notice] 274#274: exiting
+nginx-1  | 2026/12/06 18:49:27 [notice] 269#269: exit
+nginx-1  | 2026/12/06 18:49:27 [notice] 274#274: exit
+nginx-1  | 2026/12/06 18:49:27 [notice] 279#279: exit
+nginx-1  | 2026/12/06 18:49:27 [notice] 278#278: exit
+nginx-1  | 2026/12/06 18:49:27 [notice] 277#277: exit
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: signal 17 (SIGCHLD) received from 264
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: worker process 264 exited with code 0
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: signal 17 (SIGCHLD) received from 271
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: worker process 271 exited with code 0
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: signal 17 (SIGCHLD) received from 265
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: worker process 265 exited with code 0
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: signal 17 (SIGCHLD) received from 272
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: worker process 272 exited with code 0
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: signal 17 (SIGCHLD) received from 270
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: worker process 270 exited with code 0
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: signal 17 (SIGCHLD) received from 268
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: worker process 268 exited with code 0
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: worker process 273 exited with code 0
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: worker process 276 exited with code 0
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: worker process 278 exited with code 0
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: worker process 279 exited with code 0
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: signal 17 (SIGCHLD) received from 275
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: worker process 266 exited with code 0
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: worker process 267 exited with code 0
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: worker process 269 exited with code 0
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: worker process 274 exited with code 0
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: worker process 275 exited with code 0
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: signal 17 (SIGCHLD) received from 277
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: worker process 277 exited with code 0
+nginx-1  | 2026/12/06 18:49:27 [notice] 1#1: signal 29 (SIGIO) received
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:18:49:28 +0000] "GET /app/ HTTP/1.1" 200 244 "-" "curl/8.21.0" "-"
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:18:49:29 +0000] "GET /app/ HTTP/1.1" 200 244 "-" "curl/8.21.0" "-"
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:18:49:29 +0000] "GET /app/ HTTP/1.1" 200 244 "-" "curl/8.21.0" "-"
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:18:49:29 +0000] "GET /app/ HTTP/1.1" 200 244 "-" "curl/8.21.0" "-"
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:18:49:29 +0000] "GET /app/ HTTP/1.1" 200 244 "-" "curl/8.21.0" "-"
+nginx-1  | 172.18.0.1 - - [06/Dec/2026:18:49:30 +0000] "GET /app/ HTTP/1.1" 200 244 "-" "curl/8.21.0" "-"
+
+[exit 0]
+
+$ docker compose stop app1 app3
+ Container proxy-lab-app1-1 Stopping 
+ Container proxy-lab-app3-1 Stopping 
+ Container proxy-lab-app1-1 Stopped 
+ Container proxy-lab-app3-1 Stopped 
+
+[exit 0]
+
+$ curl -i localhost:8080/app/
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0           00:01              0  0      0   0      0   0      0      0      0           00:02              0  0      0   0      0   0      0      0      0           00:03              0  0      0   0      0   0      0      0      0           00:04              0  0      0   0      0   0      0      0      0           00:05              0  0      0   0      0   0      0      0      0           00:06              0  0      0   0      0   0      0      0      0           00:07              0  0      0   0      0   0      0      0      0           00:08              0  0      0   0      0   0      0      0      0           00:09              0  0      0   0      0   0      0      0      0           00:10              0  0      0   0      0   0      0      0      0           00:11              0  0      0   0      0   0      0      0      0           00:12              0  0      0   0      0   0      0      0      0           00:13              0  0      0   0      0   0      0      0      0           00:14              0  0      0   0      0   0      0      0      0           00:15              0  0      0   0      0   0      0      0      0           00:16              0  0      0   0      0   0      0      0      0           00:17              0  0      0   0      0   0      0      0      0           00:18              0  0      0   0      0   0      0      0      0           00:19              0  0      0   0      0   0      0      0      0           00:20              0  0      0   0      0   0      0      0      0           00:21              0  0      0   0      0   0      0      0      0           00:22              0  0      0   0      0   0      0      0      0           00:23              0  0      0   0      0   0      0      0      0           00:24              0  0      0   0      0   0      0      0      0           00:25              0  0      0   0      0   0      0      0      0           00:26              0  0      0   0      0   0      0      0      0           00:27              0  0      0   0      0   0      0      0      0           00:28              0  0      0   0      0   0      0      0      0           00:29              0  0      0   0      0   0      0      0      0           00:30              0  0      0   0      0   0      0      0      0           00:31              0  0      0   0      0   0      0      0      0           00:32              0  0      0   0      0   0      0      0      0           00:33              0  0      0   0      0   0      0      0      0           00:34              0  0      0   0      0   0      0      0      0           00:35              0  0      0   0      0   0      0      0      0           00:36              0  0      0   0      0   0      0      0      0           00:37              0  0      0   0      0   0      0      0      0           00:38              0  0      0   0      0   0      0      0      0           00:39              0  0      0   0      0   0      0      0      0           00:40              0  0      0   0      0   0      0      0      0           00:41              0  0      0   0      0   0      0      0      0           00:42              0  0      0   0      0   0      0      0      0           00:43              0  0      0   0      0   0      0      0      0           00:44              0  0      0   0      0   0      0      0      0           00:45              0  0      0   0      0   0      0      0      0           00:46              0  0      0   0      0   0      0      0      0           00:47              0  0      0   0      0   0      0      0      0           00:48              0  0      0   0      0   0      0      0      0           00:49              0  0      0   0      0   0      0      0      0           00:50              0  0      0   0      0   0      0      0      0           00:51              0  0      0   0      0   0      0      0      0           00:52              0  0      0   0      0   0      0      0      0           00:53              0  0      0   0      0   0      0      0      0           00:54              0  0      0   0      0   0      0      0      0           00:55              0  0      0   0      0   0      0      0      0           00:56              0  0      0   0      0   0      0      0      0           00:57              0  0      0   0      0   0      0      0      0           00:58              0  0      0   0      0   0      0      0      0           00:59              0  0      0   0      0   0      0      0      0           01:00              0  0      0   0      0   0      0      0      0           01:01              0  0      0   0      0   0      0      0      0           01:02              0  0      0   0      0   0      0      0      0           01:03              0  0      0   0      0   0      0      0      0           01:04              0  0      0   0      0   0      0      0      0           01:05              0100    157 100    157   0      0      2      0   01:18   01:06   00:12     27100    157 100    157   0      0      2      0   01:18   01:06   00:12     27100    157 100    157   0      0      2      0   01:18   01:06   00:12     27
+HTTP/1.1 502 Bad Gateway
+Server: nginx/1.27.5
+Date: Sun, 06 Dec 2026 18:50:38 GMT
+Content-Type: text/html
+Content-Length: 157
+Connection: keep-alive
+
+<html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>nginx/1.27.5</center>
+</body>
+</html>
+
+[exit 0]
+
+$ docker compose start app1 app2 app3
+ Container proxy-lab-app2-1 Starting 
+ Container proxy-lab-app3-1 Starting 
+ Container proxy-lab-app1-1 Starting 
+ Container proxy-lab-app2-1 Started 
+ Container proxy-lab-app3-1 Started 
+ Container proxy-lab-app1-1 Started 
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -s reload
+2026/12/06 18:50:41 [notice] 308#308: signal process started
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -s reload
+2026/12/06 18:50:42 [notice] 336#336: signal process started
+
+[exit 0]
+
+$ names 6 8080
+Name: app1
+Name: app1
+Name: app1
+Name: app1
+Name: app1
+Name: app1
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -s reload
+2026/12/06 18:50:46 [notice] 364#364: signal process started
+
+[exit 0]

@@ -1,0 +1,34 @@
+
+$ docker compose up -d traefik web
+ Container proxy-lab-web-3 Creating 
+ Container proxy-lab-web-1 Creating 
+ Container proxy-lab-web-2 Creating 
+ Container proxy-lab-traefik-1 Creating 
+ Container proxy-lab-web-1 Created 
+ Container proxy-lab-web-3 Created 
+ Container proxy-lab-web-2 Created 
+ Container proxy-lab-traefik-1 Created 
+ Container proxy-lab-traefik-1 Starting 
+ Container proxy-lab-web-2 Starting 
+ Container proxy-lab-traefik-1 Started 
+ Container proxy-lab-web-2 Started 
+ Container proxy-lab-web-3 Starting 
+ Container proxy-lab-web-3 Started 
+ Container proxy-lab-web-1 Starting 
+ Container proxy-lab-web-1 Started 
+
+[exit 0]
+
+$ docker compose logs --no-color traefik
+
+[exit 0]
+
+$ bash -c for\ i\ in\ \$\(seq\ 6\)\;\ do\ curl\ -s\ localhost:8082\ \|\ grep\ \"\^Hostname:\"\;\ done
+Hostname: 5c41b7fa830d
+Hostname: 9aef6963d5b6
+Hostname: a79ad48a0593
+Hostname: 9aef6963d5b6
+Hostname: a79ad48a0593
+Hostname: 5c41b7fa830d
+
+[exit 0]

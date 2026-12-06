@@ -1,0 +1,41 @@
+
+$ docker compose exec -T caddy caddy fmt --overwrite /etc/caddy/Caddyfile
+
+[exit 0]
+
+$ docker compose exec -T -w /etc/caddy caddy caddy reload
+{"level":"info","ts":1796583548.0428054,"msg":"using adjacent Caddyfile"}
+{"level":"info","ts":1796583548.0441692,"msg":"adapted config to JSON","adapter":"caddyfile"}
+
+[exit 0]
+
+$ curl -sI localhost:8083
+HTTP/1.1 200 OK
+Content-Length: 284
+Content-Type: text/plain; charset=utf-8
+Date: Sun, 06 Dec 2026 18:59:08 GMT
+Via: 1.1 Caddy
+
+
+[exit 0]
+
+$ docker compose exec -T caddy caddy fmt --overwrite /etc/caddy/Caddyfile
+
+[exit 0]
+
+$ docker compose exec -T -w /etc/caddy caddy caddy reload
+{"level":"info","ts":1796583685.4219015,"msg":"using adjacent Caddyfile"}
+{"level":"info","ts":1796583685.423496,"msg":"adapted config to JSON","adapter":"caddyfile"}
+
+[exit 0]
+
+$ curl -sI localhost:8083
+HTTP/1.1 200 OK
+Content-Length: 284
+Content-Type: text/plain; charset=utf-8
+Date: Sun, 06 Dec 2026 19:01:25 GMT
+Server: Caddy
+Via: 1.1 Caddy
+
+
+[exit 0]

@@ -1,0 +1,136 @@
+
+$ docker compose up -d app1
+ Container proxy-lab-app1-1 Creating 
+ Container proxy-lab-app1-1 Created 
+ Container proxy-lab-app1-1 Starting 
+ Container proxy-lab-app1-1 Started 
+
+[exit 0]
+
+$ docker compose ps
+NAME                IMAGE               COMMAND                  SERVICE   CREATED              STATUS                  PORTS
+proxy-lab-app1-1    traefik/whoami      "/whoami"                app1      1 second ago         Up Less than a second   80/tcp
+proxy-lab-nginx-1   nginx:1.27-alpine   "/docker-entrypoint.…"   nginx     About a minute ago   Up About a minute       127.0.0.1:8080->80/tcp
+
+[exit 0]
+
+$ docker compose exec -T nginx wget -qO- http://app1
+Name: app1
+Hostname: 843637f14060
+IP: 127.0.0.1
+IP: ::1
+IP: 172.18.0.3
+RemoteAddr: 172.18.0.2:39442
+GET / HTTP/1.1
+Host: app1
+User-Agent: Wget
+Accept: */*
+Connection: close
+
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -s reload
+2026/12/06 18:49:09 [notice] 117#117: signal process started
+
+[exit 0]
+
+$ curl http://localhost:8080/app/test
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100    248 100    248   0      0   1159      0                              0100    248 100    248   0      0   1157      0                              0100    248 100    248   0      0   1153      0                              0
+Name: app1
+Hostname: 843637f14060
+IP: 127.0.0.1
+IP: ::1
+IP: 172.18.0.3
+RemoteAddr: 172.18.0.2:39454
+GET /test HTTP/1.1
+Host: localhost
+User-Agent: curl/8.21.0
+Accept: */*
+Connection: close
+X-Forwarded-For: 172.18.0.1
+X-Real-Ip: 172.18.0.1
+
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -s reload
+2026/12/06 18:49:11 [notice] 146#146: signal process started
+
+[exit 0]
+
+$ curl http://localhost:8080/app/test
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100    252 100    252   0      0   1220      0                              0100    252 100    252   0      0   1217      0                              0100    252 100    252   0      0   1215      0                              0
+Name: app1
+Hostname: 843637f14060
+IP: 127.0.0.1
+IP: ::1
+IP: 172.18.0.3
+RemoteAddr: 172.18.0.2:39464
+GET /app/test HTTP/1.1
+Host: localhost
+User-Agent: curl/8.21.0
+Accept: */*
+Connection: close
+X-Forwarded-For: 172.18.0.1
+X-Real-Ip: 172.18.0.1
+
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -s reload
+2026/12/06 18:49:13 [notice] 174#174: signal process started
+
+[exit 0]
+
+$ curl http://localhost:8080/app/test
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+  0      0   0      0   0      0      0      0                              0100    191 100    191   0      0    894      0                              0100    191 100    191   0      0    892      0                              0100    191 100    191   0      0    891      0                              0
+Name: app1
+Hostname: 843637f14060
+IP: 127.0.0.1
+IP: ::1
+IP: 172.18.0.3
+RemoteAddr: 172.18.0.2:39472
+GET /test HTTP/1.1
+Host: app1
+User-Agent: curl/8.21.0
+Accept: */*
+Connection: close
+
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -s reload
+2026/12/06 18:49:15 [notice] 202#202: signal process started
+
+[exit 0]

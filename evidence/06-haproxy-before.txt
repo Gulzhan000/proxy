@@ -1,0 +1,55 @@
+
+$ docker compose up -d haproxy
+ Container proxy-lab-haproxy-1 Creating 
+ Container proxy-lab-haproxy-1 Created 
+ Container proxy-lab-haproxy-1 Starting 
+ Container proxy-lab-haproxy-1 Started 
+
+[exit 0]
+
+$ curl --retry 20 --retry-connrefused --retry-delay 1 -s http://localhost:8404/\;csv
+# pxname,svname,qcur,qmax,scur,smax,slim,stot,bin,bout,dreq,dresp,ereq,econ,eresp,wretr,wredis,status,weight,act,bck,chkfail,chkdown,lastchg,downtime,qlimit,pid,iid,sid,throttle,lbtot,tracked,type,rate,rate_lim,rate_max,check_status,check_code,check_duration,hrsp_1xx,hrsp_2xx,hrsp_3xx,hrsp_4xx,hrsp_5xx,hrsp_other,hanafail,req_rate,req_rate_max,req_tot,cli_abrt,srv_abrt,comp_in,comp_out,comp_byp,comp_rsp,lastsess,last_chk,last_agt,qtime,ctime,rtime,ttime,agent_status,agent_code,agent_duration,check_desc,agent_desc,check_rise,check_fall,check_health,agent_rise,agent_fall,agent_health,addr,cookie,mode,algo,conn_rate,conn_rate_max,conn_tot,intercepted,dcon,dses,wrew,connect,reuse,cache_lookups,cache_hits,srv_icur,src_ilim,qtime_max,ctime_max,rtime_max,ttime_max,eint,idle_conn_cur,safe_conn_cur,used_conn_cur,need_conn_est,uweight,agg_server_status,agg_server_check_status,agg_check_status,srid,sess_other,h1sess,h2sess,h3sess,req_other,h1req,h2req,h3req,proto,-,ssl_sess,ssl_reused_sess,ssl_failed_handshake,h2_headers_rcvd,h2_data_rcvd,h2_settings_rcvd,h2_rst_stream_rcvd,h2_goaway_rcvd,h2_detected_conn_protocol_errors,h2_detected_strm_protocol_errors,h2_rst_stream_resp,h2_goaway_resp,h2_open_connections,h2_backend_open_streams,h2_total_connections,h2_backend_total_streams,h1_open_connections,h1_open_streams,h1_total_connections,h1_total_streams,h1_bytes_in,h1_bytes_out,h1_spliced_bytes_in,h1_spliced_bytes_out,
+web,FRONTEND,,,0,0,524251,0,0,0,0,0,0,,,,,OPEN,,,,,,,,,1,1,0,,,,0,0,0,0,,,,0,0,0,0,0,0,,0,0,0,,,0,0,0,0,,,,,,,,,,,,,,,,,,,,,http,,0,0,0,0,0,0,0,,,0,0,,,,,,,0,,,,,,,,,,0,0,0,0,0,0,0,0,,-,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+apps,app1,0,0,0,0,,0,0,0,,0,,0,0,0,0,UP 1/2,1,1,0,0,1,0,0,,1,2,1,,0,,2,0,,0,INI,,,0,0,0,0,0,0,,,,0,0,0,,,,,-1,,,0,0,0,0,,,,Initializing,,2,2,2,,,,,,http,,,,,,,,0,0,0,,,0,,0,0,0,0,0,0,0,0,0,1,,,,0,,,,,,,,,,-,0,0,0,,,,,,,,,,,,,,,,,,,,,,
+apps,app2,0,0,0,0,,0,0,0,,0,,0,0,0,0,UP 1/2,1,1,0,0,1,0,0,,1,2,2,,0,,2,0,,0,INI,,,0,0,0,0,0,0,,,,0,0,0,,,,,-1,,,0,0,0,0,,,,Initializing,,2,2,2,,,,,,http,,,,,,,,0,0,0,,,0,,0,0,0,0,0,0,0,0,0,1,,,,0,,,,,,,,,,-,0,0,0,,,,,,,,,,,,,,,,,,,,,,
+apps,app3,0,0,0,0,,0,0,0,,0,,0,0,0,0,UP 1/2,1,1,0,0,1,0,0,,1,2,3,,0,,2,0,,0,INI,,,0,0,0,0,0,0,,,,0,0,0,,,,,-1,,,0,0,0,0,,,,Initializing,,2,2,2,,,,,,http,,,,,,,,0,0,0,,,0,,0,0,0,0,0,0,0,0,0,1,,,,0,,,,,,,,,,-,0,0,0,,,,,,,,,,,,,,,,,,,,,,
+apps,BACKEND,0,0,0,0,52426,0,0,0,0,0,,0,0,0,0,UP,3,3,0,,1,0,0,,1,2,0,,0,,1,0,,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,0,-1,,,0,0,0,0,,,,,,,,,,,,,,http,,,,,,,,0,0,0,0,0,,,0,0,0,0,0,,,,,3,0,0,0,,,,,,,,,,,-,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+stats,FRONTEND,,,1,1,524251,1,0,0,0,0,0,,,,,OPEN,,,,,,,,,1,3,0,,,,0,1,0,1,,,,0,0,0,0,0,0,,1,1,1,,,0,0,0,0,,,,,,,,,,,,,,,,,,,,,http,,1,1,1,1,0,0,0,,,0,0,,,,,,,0,,,,,,,,,,0,1,0,0,0,1,0,0,,-,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,82,0,0,0,
+stats,BACKEND,0,0,0,0,52426,0,0,0,0,0,,0,0,0,0,UP,0,0,0,,0,0,,,1,3,0,,0,,1,0,,0,,,,0,0,0,0,0,0,,,,0,0,0,0,0,0,0,0,,,0,0,0,0,,,,,,,,,,,,,,http,,,,,,,,0,0,0,0,0,,,0,0,0,0,0,,,,,0,0,0,0,,,,,,,,,,,-,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+
+[exit 0]
+
+$ docker compose logs --no-color haproxy
+haproxy-1  | [NOTICE]   (1) : New worker (8) forked
+haproxy-1  | [NOTICE]   (1) : Loading success.
+haproxy-1  | [WARNING]  (8) : apps/app3: IP changed from '(none)' to '172.18.0.3' by 'docker/dns'.
+haproxy-1  | [WARNING]  (8) : apps/app1: IP changed from '(none)' to '172.18.0.5' by 'docker/dns'.
+haproxy-1  | [WARNING]  (8) : apps/app2: IP changed from '(none)' to '172.18.0.4' by 'docker/dns'.
+haproxy-1  | [WARNING]  (8) : Server apps/app3 ('app3') is UP/READY (resolves again).
+haproxy-1  | [WARNING]  (8) : Server apps/app3 administratively READY thanks to valid DNS answer.
+haproxy-1  | [WARNING]  (8) : Server apps/app1 ('app1') is UP/READY (resolves again).
+haproxy-1  | apps/app3: IP changed from '(none)' to '172.18.0.3' by 'docker/dns'.
+haproxy-1  | apps/app1: IP changed from '(none)' to '172.18.0.5' by 'docker/dns'.
+haproxy-1  | apps/app2: IP changed from '(none)' to '172.18.0.4' by 'docker/dns'.
+haproxy-1  | Server apps/app3 ('app3') is UP/READY (resolves again).
+haproxy-1  | Server apps/app3 administratively READY thanks to valid DNS answer.
+haproxy-1  | Server apps/app1 ('app1') is UP/READY (resolves again).
+haproxy-1  | Server apps/app1 administratively READY thanks to valid DNS answer.
+haproxy-1  | Server apps/app2 ('app2') is UP/READY (resolves again).
+haproxy-1  | Server apps/app2 administratively READY thanks to valid DNS answer.
+haproxy-1  | [WARNING]  (8) : Server apps/app1 administratively READY thanks to valid DNS answer.
+haproxy-1  | [WARNING]  (8) : Server apps/app2 ('app2') is UP/READY (resolves again).
+haproxy-1  | [WARNING]  (8) : Server apps/app2 administratively READY thanks to valid DNS answer.
+haproxy-1  | 172.18.0.1:58662 [06/Dec/2026:18:52:23.930] stats stats/<STATS> 0/0/0/0/0 200 3202 - - LR-- 1/1/0/0/0 0/0 "GET /;csv HTTP/1.1"
+
+[exit 0]
+
+$ bash -c for\ i\ in\ \$\(seq\ 6\)\;\ do\ curl\ -s\ localhost:8081\ \|\ grep\ \"\^Name:\"\;\ done
+Name: app3
+Name: app1
+Name: app2
+Name: app3
+Name: app1
+Name: app2
+
+[exit 0]

@@ -1,0 +1,52 @@
+
+$ docker compose up -d caddy
+ Container proxy-lab-caddy-1 Running 
+
+[exit 0]
+
+$ curl --retry 20 --retry-connrefused --retry-delay 1 -sI localhost:8083
+HTTP/1.1 200 OK
+Content-Length: 284
+Content-Type: text/plain; charset=utf-8
+Date: Sun, 06 Dec 2026 18:57:54 GMT
+Via: 1.1 Caddy
+
+
+[exit 0]
+
+$ bash -c for\ i\ in\ \$\(seq\ 6\)\;\ do\ curl\ -s\ localhost:8083\ \|\ grep\ \"\^Name:\"\;\ done
+Name: app3
+Name: app1
+Name: app2
+Name: app3
+Name: app1
+Name: app2
+
+[exit 0]
+
+$ curl -sI localhost:8083
+HTTP/1.1 200 OK
+Content-Length: 284
+Content-Type: text/plain; charset=utf-8
+Date: Sun, 06 Dec 2026 18:57:56 GMT
+Via: 1.1 Caddy
+
+
+[exit 0]
+
+$ docker compose exec -T -w /etc/caddy caddy caddy reload
+{"level":"info","ts":1796583477.809015,"msg":"using adjacent Caddyfile"}
+{"level":"info","ts":1796583477.8098304,"msg":"adapted config to JSON","adapter":"caddyfile"}
+{"level":"warn","ts":1796583477.8098767,"msg":"Caddyfile input is not formatted; run 'caddy fmt --overwrite' to fix inconsistencies","adapter":"caddyfile","file":"Caddyfile","line":2}
+
+[exit 0]
+
+$ bash -c for\ i\ in\ \$\(seq\ 6\)\;\ do\ curl\ -s\ localhost:8083\ \|\ grep\ \"\^Name:\"\;\ done
+Name: app1
+Name: app1
+Name: app3
+Name: app1
+Name: app3
+Name: app2
+
+[exit 0]

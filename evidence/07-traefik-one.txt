@@ -1,0 +1,38 @@
+
+$ docker compose up -d --scale web=1
+ Container proxy-lab-web-1 Running 
+ Container proxy-lab-caddy-1 Running 
+ Container proxy-lab-nginx-1 Running 
+ Container proxy-lab-app1-1 Running 
+ Container proxy-lab-haproxy-1 Running 
+ Container proxy-lab-traefik-1 Running 
+ Container proxy-lab-app2-1 Running 
+ Container proxy-lab-app3-1 Running 
+ Container proxy-lab-web-2 Stopping 
+ Container proxy-lab-web-3 Stopping 
+ Container proxy-lab-web-4 Stopping 
+ Container proxy-lab-web-5 Stopping 
+ Container proxy-lab-web-4 Stopped 
+ Container proxy-lab-web-4 Removing 
+ Container proxy-lab-web-4 Removed 
+ Container proxy-lab-web-2 Stopped 
+ Container proxy-lab-web-2 Removing 
+ Container proxy-lab-web-3 Stopped 
+ Container proxy-lab-web-3 Removing 
+ Container proxy-lab-web-2 Removed 
+ Container proxy-lab-web-5 Stopped 
+ Container proxy-lab-web-5 Removing 
+ Container proxy-lab-web-3 Removed 
+ Container proxy-lab-web-5 Removed 
+
+[exit 0]
+
+$ bash -c for\ i\ in\ \$\(seq\ 6\)\;\ do\ curl\ -s\ localhost:8082\ \|\ grep\ \"\^Hostname:\"\;\ done
+Hostname: 5c41b7fa830d
+Hostname: 5c41b7fa830d
+Hostname: 5c41b7fa830d
+Hostname: 5c41b7fa830d
+Hostname: 5c41b7fa830d
+Hostname: 5c41b7fa830d
+
+[exit 0]

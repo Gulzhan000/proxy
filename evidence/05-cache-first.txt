@@ -1,0 +1,25 @@
+
+$ docker compose exec -T nginx nginx -t
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+
+[exit 0]
+
+$ docker compose exec -T nginx nginx -s reload
+2026/12/06 18:50:47 [notice] 392#392: signal process started
+
+[exit 0]
+
+$ bash -c for\ i\ in\ \$\(seq\ 5\)\;\ do\ curl\ -s\ -D\ -\ localhost:8080/cached/\ \|\ grep\ -E\ \"X-Cache-Status\|\^Name:\"\;\ done
+X-Cache-Status: MISS
+Name: app1
+X-Cache-Status: HIT
+Name: app1
+X-Cache-Status: HIT
+Name: app1
+X-Cache-Status: HIT
+Name: app1
+X-Cache-Status: HIT
+Name: app1
+
+[exit 0]

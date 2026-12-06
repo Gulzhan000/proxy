@@ -1,0 +1,123 @@
+
+$ docker compose stop app3
+ Container proxy-lab-app3-1 Stopping 
+ Container proxy-lab-app3-1 Stopped 
+
+[exit 0]
+
+0 seconds
+apps,app3,0,0,0,1,,2,162,598,,0,,0,0,0,0,UP,1,1,0,0,1,75,0,,1,2,3,,2,,2,0,,2,L7OK,200,1,0,2,0,0,0,0,,,,2,0,0,,,,,73,,,0,0,2,3,,,,Layer7 check passed,,2,2,3,,,,,,http,,,,,,,,0,2,0,,,0,,0,0,2,3,0,0,0,0,1,1,,,,0,,,,,,,,,,-,0,0,0,,,,,,,,,,,,,,,,,,,,,,
+
+1 seconds
+apps,app3,0,0,0,1,,2,162,598,,0,,0,0,0,0,UP,1,1,0,0,1,76,0,,1,2,3,,2,,2,0,,2,* L7OK,0,1,0,2,0,0,0,0,,,,2,0,0,,,,,74,,,0,0,2,3,,,,Layer7 check passed,,2,2,3,,,,,,http,,,,,,,,0,2,0,,,0,,0,0,2,3,0,0,0,0,1,1,,,,0,,,,,,,,,,-,0,0,0,,,,,,,,,,,,,,,,,,,,,,
+
+2 seconds
+apps,app3,0,0,0,1,,2,162,598,,0,,0,0,0,0,UP 1/2,1,1,0,1,1,78,0,,1,2,3,,2,,2,0,,2,L4TOUT,,2001,0,2,0,0,0,0,,,,2,0,0,,,,,76,,,0,0,2,3,,,,Layer4 timeout,,2,2,2,,,,,,http,,,,,,,,0,2,0,,,0,,0,0,2,3,0,0,0,0,1,1,,,,0,,,,,,,,,,-,0,0,0,,,,,,,,,,,,,,,,,,,,,,
+
+3 seconds
+apps,app3,0,0,0,1,,2,162,598,,0,,0,0,0,0,UP 1/2,1,1,0,1,1,79,0,,1,2,3,,2,,2,0,,2,L4TOUT,,2001,0,2,0,0,0,0,,,,2,0,0,,,,,77,,,0,0,2,3,,,,Layer4 timeout,,2,2,2,,,,,,http,,,,,,,,0,2,0,,,0,,0,0,2,3,0,0,0,0,1,1,,,,0,,,,,,,,,,-,0,0,0,,,,,,,,,,,,,,,,,,,,,,
+
+4 seconds
+apps,app3,0,0,0,1,,2,162,598,,0,,0,0,0,0,UP 1/2,1,1,0,1,1,81,0,,1,2,3,,2,,2,0,,2,* L4TOUT,,2001,0,2,0,0,0,0,,,,2,0,0,,,,,79,,,0,0,2,3,,,,Layer4 timeout,,2,2,2,,,,,,http,,,,,,,,0,2,0,,,0,,0,0,2,3,0,0,0,0,1,1,,,,0,,,,,,,,,,-,0,0,0,,,,,,,,,,,,,,,,,,,,,,
+
+5 seconds
+apps,app3,0,0,0,1,,2,162,598,,0,,0,0,0,0,DOWN,1,1,0,2,2,1,1,,1,2,3,,2,,2,0,,2,L4TOUT,,2001,0,2,0,0,0,0,,,,2,0,0,,,,,80,,,0,0,2,3,,,,Layer4 timeout,,2,2,0,,,,,,http,,,,,,,,0,2,0,,,0,,0,0,2,3,0,0,0,0,1,1,,,,0,,,,,,,,,,-,0,0,0,,,,,,,,,,,,,,,,,,,,,,
+
+6 seconds
+apps,app3,0,0,0,1,,2,162,598,,0,,0,0,0,0,DOWN,1,1,0,2,2,2,2,,1,2,3,,2,,2,0,,2,L4TOUT,,2001,0,2,0,0,0,0,,,,2,0,0,,,,,81,,,0,0,2,3,,,,Layer4 timeout,,2,2,0,,,,,,http,,,,,,,,0,2,0,,,0,,0,0,2,3,0,0,0,0,1,1,,,,0,,,,,,,,,,-,0,0,0,,,,,,,,,,,,,,,,,,,,,,
+
+7 seconds
+apps,app3,0,0,0,1,,2,162,598,,0,,0,0,0,0,DOWN,1,1,0,2,2,4,4,,1,2,3,,2,,2,0,,2,* L4TOUT,,2001,0,2,0,0,0,0,,,,2,0,0,,,,,83,,,0,0,2,3,,,,Layer4 timeout,,2,2,0,,,,,,http,,,,,,,,0,2,0,,,0,,0,0,2,3,0,0,0,0,1,1,,,,0,,,,,,,,,,-,0,0,0,,,,,,,,,,,,,,,,,,,,,,
+
+8 seconds
+apps,app3,0,0,0,1,,2,162,598,,0,,0,0,0,0,DOWN,1,1,0,2,2,5,5,,1,2,3,,2,,2,0,,2,L4TOUT,,2001,0,2,0,0,0,0,,,,2,0,0,,,,,84,,,0,0,2,3,,,,Layer4 timeout,,2,2,0,,,,,,http,,,,,,,,0,2,0,,,0,,0,0,2,3,0,0,0,0,1,1,,,,0,,,,,,,,,,-,0,0,0,,,,,,,,,,,,,,,,,,,,,,
+
+9 seconds
+apps,app3,0,0,0,1,,2,162,598,,0,,0,0,0,0,DOWN,1,1,0,2,2,6,6,,1,2,3,,2,,2,0,,2,L4TOUT,,2001,0,2,0,0,0,0,,,,2,0,0,,,,,85,,,0,0,2,3,,,,Layer4 timeout,,2,2,0,,,,,,http,,,,,,,,0,2,0,,,0,,0,0,2,3,0,0,0,0,1,1,,,,0,,,,,,,,,,-,0,0,0,,,,,,,,,,,,,,,,,,,,,,
+
+$ bash -c for\ i\ in\ \$\(seq\ 6\)\;\ do\ curl\ -s\ localhost:8081\ \|\ grep\ \"\^Name:\"\;\ done
+Name: app1
+Name: app2
+Name: app1
+Name: app2
+Name: app1
+Name: app2
+
+[exit 0]
+
+$ docker compose logs --no-color haproxy
+haproxy-1  | [NOTICE]   (1) : New worker (8) forked
+haproxy-1  | [NOTICE]   (1) : Loading success.
+haproxy-1  | [WARNING]  (8) : apps/app3: IP changed from '(none)' to '172.18.0.3' by 'docker/dns'.
+haproxy-1  | [WARNING]  (8) : apps/app1: IP changed from '(none)' to '172.18.0.5' by 'docker/dns'.
+haproxy-1  | [WARNING]  (8) : apps/app2: IP changed from '(none)' to '172.18.0.4' by 'docker/dns'.
+haproxy-1  | [WARNING]  (8) : Server apps/app3 ('app3') is UP/READY (resolves again).
+haproxy-1  | [WARNING]  (8) : Server apps/app3 administratively READY thanks to valid DNS answer.
+haproxy-1  | [WARNING]  (8) : Server apps/app1 ('app1') is UP/READY (resolves again).
+haproxy-1  | apps/app3: IP changed from '(none)' to '172.18.0.3' by 'docker/dns'.
+haproxy-1  | apps/app1: IP changed from '(none)' to '172.18.0.5' by 'docker/dns'.
+haproxy-1  | apps/app2: IP changed from '(none)' to '172.18.0.4' by 'docker/dns'.
+haproxy-1  | Server apps/app3 ('app3') is UP/READY (resolves again).
+haproxy-1  | Server apps/app3 administratively READY thanks to valid DNS answer.
+haproxy-1  | Server apps/app1 ('app1') is UP/READY (resolves again).
+haproxy-1  | Server apps/app1 administratively READY thanks to valid DNS answer.
+haproxy-1  | Server apps/app2 ('app2') is UP/READY (resolves again).
+haproxy-1  | Server apps/app2 administratively READY thanks to valid DNS answer.
+haproxy-1  | [WARNING]  (8) : Server apps/app1 administratively READY thanks to valid DNS answer.
+haproxy-1  | [WARNING]  (8) : Server apps/app2 ('app2') is UP/READY (resolves again).
+haproxy-1  | [WARNING]  (8) : Server apps/app2 administratively READY thanks to valid DNS answer.
+haproxy-1  | 172.18.0.1:58662 [06/Dec/2026:18:52:23.930] stats stats/<STATS> 0/0/0/0/0 200 3202 - - LR-- 1/1/0/0/0 0/0 "GET /;csv HTTP/1.1"
+haproxy-1  | 172.18.0.1:41102 [06/Dec/2026:18:52:25.235] web apps/app3 0/0/0/2/2 200 299 - - ---- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:41114 [06/Dec/2026:18:52:25.502] web apps/app1 0/0/0/2/2 200 299 - - ---- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:41128 [06/Dec/2026:18:52:25.783] web apps/app2 0/0/0/1/1 200 299 - - ---- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:41130 [06/Dec/2026:18:52:26.059] web apps/app3 0/0/0/2/2 200 299 - - ---- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:41146 [06/Dec/2026:18:52:26.337] web apps/app1 0/0/0/1/1 200 299 - - ---- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:41156 [06/Dec/2026:18:52:26.620] web apps/app2 0/0/0/1/1 200 299 - - ---- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:52:56.795] stats stats/<STATS> 0/0/0/0/0 200 26389 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:52:58.962] stats stats/<STATS> 0/0/0/0/0 200 26395 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:01.078] stats stats/<STATS> 0/0/0/0/0 200 26475 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:03.251] stats stats/<STATS> 0/0/0/0/0 200 26475 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:05.423] stats stats/<STATS> 0/0/0/0/0 200 26480 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:07.539] stats stats/<STATS> 0/0/0/0/0 200 26480 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:09.730] stats stats/<STATS> 0/0/0/0/0 200 26480 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:11.875] stats stats/<STATS> 0/0/0/0/0 200 26480 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:14.003] stats stats/<STATS> 0/0/0/0/0 200 26483 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:16.102] stats stats/<STATS> 0/0/0/0/0 200 26484 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:18.202] stats stats/<STATS> 0/0/0/0/0 200 26484 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:20.311] stats stats/<STATS> 0/0/0/0/0 200 26484 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:22.406] stats stats/<STATS> 0/0/0/0/0 200 26484 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:24.502] stats stats/<STATS> 0/0/0/0/0 200 26489 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:26.638] stats stats/<STATS> 0/0/0/0/0 200 26487 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:28.738] stats stats/<STATS> 0/0/0/0/0 200 26493 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:30.850] stats stats/<STATS> 0/0/0/0/0 200 26495 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:32.993] stats stats/<STATS> 0/0/0/0/0 200 26495 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:35.102] stats stats/<STATS> 0/0/0/0/0 200 26500 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:37.203] stats stats/<STATS> 0/0/0/0/0 200 26504 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:34480 [06/Dec/2026:18:53:38.608] stats stats/<STATS> 0/0/0/0/0 200 3304 - - LR-- 2/2/0/0/0 0/0 "GET /;csv HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:39.338] stats stats/<STATS> 0/0/0/0/0 200 26505 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:34488 [06/Dec/2026:18:53:40.026] stats stats/<STATS> 0/0/0/0/0 200 3304 - - LR-- 2/2/0/0/0 0/0 "GET /;csv HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:41.449] stats stats/<STATS> 0/0/0/0/0 200 26520 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:34502 [06/Dec/2026:18:53:41.521] stats stats/<STATS> 0/0/0/0/0 200 3305 - - LR-- 2/2/0/0/0 0/0 "GET /;csv HTTP/1.1"
+haproxy-1  | 172.18.0.1:34518 [06/Dec/2026:18:53:42.907] stats stats/<STATS> 0/0/0/0/0 200 3305 - - LR-- 2/2/0/0/0 0/0 "GET /;csv HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:43.564] stats stats/<STATS> 0/0/0/0/0 200 26522 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:34522 [06/Dec/2026:18:53:44.263] stats stats/<STATS> 0/0/0/0/0 200 3307 - - LR-- 2/2/0/0/0 0/0 "GET /;csv HTTP/1.1"
+haproxy-1  | Server apps/app3 is DOWN, reason: Layer4 timeout, check duration: 2001ms. 2 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+haproxy-1  | [WARNING]  (8) : Server apps/app3 is DOWN, reason: Layer4 timeout, check duration: 2001ms. 2 active and 0 backup servers left. 0 sessions active, 0 requeued, 0 remaining in queue.
+haproxy-1  | 172.18.0.1:36044 [06/Dec/2026:18:53:45.586] stats stats/<STATS> 0/0/0/0/0 200 3302 - - LR-- 2/2/0/0/0 0/0 "GET /;csv HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:45.671] stats stats/<STATS> 0/0/0/0/0 200 26503 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:36050 [06/Dec/2026:18:53:46.930] stats stats/<STATS> 0/0/0/0/0 200 3302 - - LR-- 2/2/0/0/0 0/0 "GET /;csv HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:47.794] stats stats/<STATS> 0/0/0/0/0 200 26505 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:36052 [06/Dec/2026:18:53:48.276] stats stats/<STATS> 0/0/0/0/0 200 3309 - - LR-- 2/2/0/0/0 0/0 "GET /;csv HTTP/1.1"
+haproxy-1  | 172.18.0.1:36068 [06/Dec/2026:18:53:49.618] stats stats/<STATS> 0/0/0/0/0 200 3307 - - LR-- 2/2/0/0/0 0/0 "GET /;csv HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:49.905] stats stats/<STATS> 0/0/0/0/0 200 26508 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:36074 [06/Dec/2026:18:53:50.990] stats stats/<STATS> 0/0/0/0/0 200 3307 - - LR-- 2/2/0/0/0 0/0 "GET /;csv HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:52.040] stats stats/<STATS> 0/0/0/0/0 200 26510 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:48058 [06/Dec/2026:18:53:52.764] web apps/app1 0/0/0/1/1 200 299 - - ---- 2/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:48070 [06/Dec/2026:18:53:53.043] web apps/app2 0/0/0/1/1 200 299 - - ---- 2/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:48074 [06/Dec/2026:18:53:53.324] web apps/app1 0/0/0/1/1 200 299 - - ---- 2/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:48084 [06/Dec/2026:18:53:53.606] web apps/app2 0/0/0/1/1 200 299 - - ---- 2/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:48092 [06/Dec/2026:18:53:53.887] web apps/app1 0/0/0/1/1 200 299 - - ---- 2/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:48098 [06/Dec/2026:18:53:54.156] web apps/app2 0/0/8/1/9 200 299 - - ---- 2/1/0/0/0 0/0 "GET / HTTP/1.1"
+haproxy-1  | 172.18.0.1:33502 [06/Dec/2026:18:53:54.201] stats stats/<STATS> 0/0/0/0/0 200 26566 - - LR-- 1/1/0/0/0 0/0 "GET / HTTP/1.1"
+
+[exit 0]
